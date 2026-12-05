@@ -8,7 +8,7 @@ env:
   REGISTRY: ghcr.io
 jobs:
   build-and-push:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     name: Build with Maven and Push to Docker Registry
 
     permissions:

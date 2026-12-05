@@ -1,2 +1,2 @@
 replicaCount: 1
-namespace: production
+namespace: apps
