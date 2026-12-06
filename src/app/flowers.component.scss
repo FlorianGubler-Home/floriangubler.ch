@@ -1,6 +1,7 @@
 :host {
   display: block;
   min-height: 100vh;
+  min-height: 100dvh;
   background: #10191a;
 }
 
@@ -9,7 +10,7 @@
   display: grid;
   place-items: center;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100dvh;
   overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 47%, rgba(86, 108, 91, 0.23), transparent 49%),
