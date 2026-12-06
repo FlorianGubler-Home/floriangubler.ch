@@ -105,9 +105,12 @@ describe('AppComponent', () => {
     return Array.from(pixels);
   }
 
-  it('shows a centered landing heading and a decorative background without controls', () => {
+  it('shows a landing heading, GitHub link, and decorative background', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('h1')?.textContent).toBe('Florian Gubler');
+    const githubLink = element.querySelector('a');
+    expect(githubLink?.textContent?.trim()).toBe('GitHub');
+    expect(githubLink?.getAttribute('href')).toBe('https://github.com/FlorianGubler/');
     expect(element.querySelector('canvas')?.getAttribute('aria-hidden')).toBe('true');
     expect(element.querySelector('input')).toBeNull();
     expect(renderImage(0).width).toBeGreaterThan(0);

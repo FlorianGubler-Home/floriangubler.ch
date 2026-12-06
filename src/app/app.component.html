@@ -1,7 +1,10 @@
 <main class="landing">
   <canvas #fractal aria-hidden="true"></canvas>
   <div class="shade" aria-hidden="true"></div>
-  <h1>Florian Gubler</h1>
+  <div class="intro">
+    <h1>Florian Gubler</h1>
+    <a class="github-link" href="https://github.com/FlorianGubler/">GitHub</a>
+  </div>
   @if (renderError) {
     <p class="render-error" role="alert">The background cannot be displayed because canvas is unavailable.</p>
   }
