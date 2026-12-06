@@ -2,7 +2,7 @@
   display: block;
   min-height: 100vh;
   min-height: 100dvh;
-  background: #10191a;
+  background: #090f1c;
 }
 
 .garden {
@@ -13,8 +13,8 @@
   min-height: 100dvh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 47%, rgba(86, 108, 91, 0.23), transparent 49%),
-    radial-gradient(ellipse at 50% 100%, #202c29, #10191a 70%);
+    radial-gradient(ellipse at 50% 42%, rgba(47, 74, 124, 0.28), transparent 51%),
+    radial-gradient(ellipse at 50% 100%, #17273a, #090f1c 72%);
 }
 
 .back-link {
@@ -26,8 +26,8 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  color: #b7c9bc;
-  border: 1px solid rgba(198, 217, 202, 0.2);
+  color: #a7bdd5;
+  border: 1px solid rgba(166, 192, 223, 0.2);
   border-radius: 50%;
   transition: color 180ms ease, background-color 180ms ease;
 }
@@ -50,106 +50,140 @@
   stroke-linejoin: round;
 }
 
-.bouquet {
+.artwork {
   position: relative;
-  width: min(94vw, 700px, 85svh);
+  display: grid;
+  place-items: center;
+  width: min(94vw, 800px, 90svh);
   aspect-ratio: 1;
   container-type: inline-size;
 }
 
 .halo {
   position: absolute;
-  inset: 12%;
-  border: 1px solid rgba(201, 218, 183, 0.08);
+  inset: 7%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 189, 147, 0.08), transparent 68%);
+  background: radial-gradient(circle, rgba(102, 117, 173, 0.14), transparent 67%);
+  animation: glow 7s ease-in-out infinite alternate;
 }
 
-pre {
+.flower-art, .foliage-art, .leaf-art, .bloom-art {
   margin: 0;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 2.6cqw;
-  font-weight: 500;
-  line-height: 1.18;
+  font-family: "Apple Braille", "Segoe UI Symbol", "Noto Sans Symbols 2", monospace;
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
 }
 
-.flower {
+.leaf-art {
+  position: absolute;
+  left: 3%;
+  top: 22%;
+  font-size: 0.9cqw;
+  color: #82a892;
+  opacity: 0.9;
+}
+
+.leaf-right {
+  left: auto;
+  right: 3%;
+  top: auto;
+  bottom: 22%;
+  font-size: 0.9cqw;
+  color: #8caaa3;
+  transform: rotate(180deg);
+}
+
+.bloom-art {
   position: absolute;
   z-index: 1;
-  left: 50%;
-  bottom: 25%;
-  transform-origin: 50% 100%;
-  animation: sway 5s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 12px rgba(221, 175, 154, 0.12));
+  top: 40%;
+  right: 14%;
+  font-size: 1.15cqw;
+  color: #d29fae;
+  opacity: 0.9;
 }
 
-.flower-left { --angle: -42deg; animation-delay: -1.5s; }
-.flower-right { --angle: 42deg; animation-delay: -3s; }
-.flower-mid-left { --angle: -22deg; animation-delay: -2s; }
-.flower-mid-right { --angle: 22deg; animation-delay: -4s; }
-.flower-center { --angle: 0deg; animation-delay: -0.5s; }
-
-.pink { color: #f0a8b7; }
-.peach { color: #efbd87; }
-.lavender { color: #c9b0e1; }
-.cream { color: #f2dfad; }
-.coral { color: #e99891; }
-.heart { color: #f9d67d; }
-.green { color: #98b997; }
-
-.vase {
+.pollen {
   position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 5%;
-  transform: translateX(-50%);
-  font-size: 2.8cqw;
-  line-height: 1.12;
-  text-shadow: 0 0 22px rgba(195, 216, 206, 0.15);
+  color: #b7c8b3;
+  font: 1.6cqw/1 "Apple Braille", "Segoe UI Symbol", monospace;
+  animation: pollen-drift 5s ease-in-out infinite alternate;
 }
 
-.vase-rim { color: #c3d5ca; }
-.vase-body { color: #8caea6; }
-.vase-shine { color: #d7e5d7; }
+.pollen-one { top: 31%; left: 23%; }
+.pollen-two { top: 48%; right: 12%; animation-delay: -2s; }
+.pollen-three { top: 19%; right: 28%; animation-delay: -3.2s; }
+.pollen-four { bottom: 20%; left: 35%; animation-delay: -1s; }
 
-.ground {
+.dew {
   position: absolute;
-  right: 24%;
-  bottom: 4%;
-  left: 24%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(200, 215, 195, 0.3), transparent);
+  color: #91bcc7;
+  font: 1.3cqw/1 "Apple Braille", "Segoe UI Symbol", monospace;
+  opacity: 0.7;
 }
 
-.sparkle {
+.dew-one { top: 37%; left: 18%; }
+.dew-two { top: 38%; right: 18%; }
+
+.foliage-art {
   position: absolute;
-  color: #e6d7ad;
-  font: 2.3cqw "SFMono-Regular", Consolas, monospace;
-  opacity: 0.6;
-  animation: glimmer 3.5s ease-in-out infinite alternate;
+  left: 3%;
+  bottom: 12%;
+  font-size: 1.15cqw;
+  color: #638e83;
+  opacity: 0.8;
 }
 
-.sparkle-one { left: 18%; top: 30%; }
-.sparkle-two { left: 28%; top: 16%; animation-delay: -1s; }
-.sparkle-three { right: 19%; top: 25%; animation-delay: -2s; }
-.sparkle-four { right: 12%; top: 50%; animation-delay: -0.5s; }
-.sparkle-five { left: 15%; top: 58%; animation-delay: -2.5s; }
-
-@keyframes sway {
-  from { transform: translateX(-50%) rotate(calc(var(--angle) - 2deg)); }
-  to { transform: translateX(-50%) rotate(calc(var(--angle) + 2deg)); }
+.flower-art {
+  position: relative;
+  color: #b6a8d1;
+  background: linear-gradient(145deg, #80a4db 8%, #a88bc6 36%, #d394a5 57%, #7fa69c 80%, #709581 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.48cqw;
 }
 
-@keyframes glimmer {
-  from { opacity: 0.2; transform: scale(0.8); }
-  to { opacity: 0.8; transform: scale(1.15); }
+.butterfly {
+  position: absolute;
+  z-index: 1;
+  top: 17%;
+  left: 18%;
+  display: flex;
+  color: #d3a6ae;
+  font: 2cqw/1 "Apple Braille", "Segoe UI Symbol", monospace;
+  white-space: pre;
+  animation: flutter-path 9s ease-in-out infinite alternate;
+}
+
+.wing { animation: wingbeat 0.7s ease-in-out infinite alternate; }
+.wing-left { transform-origin: right center; }
+.wing-right { transform-origin: left center; }
+.butterfly-body { color: #d8c4a4; }
+
+@keyframes wingbeat {
+  from { transform: scaleX(0.35); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes flutter-path {
+  0% { transform: translate(0, 0) rotate(-8deg); }
+  50% { transform: translate(5cqw, -4cqw) rotate(6deg); }
+  100% { transform: translate(10cqw, 1cqw) rotate(-5deg); }
+}
+
+@keyframes glow {
+  from { opacity: 0.55; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes pollen-drift {
+  from { opacity: 0.25; transform: translateY(0); }
+  to { opacity: 0.8; transform: translateY(-2cqw); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flower {
-    animation: none;
-    transform: translateX(-50%) rotate(var(--angle));
-  }
-
-  .sparkle { animation: none; }
+  .butterfly, .wing, .halo, .pollen { animation: none; }
 }

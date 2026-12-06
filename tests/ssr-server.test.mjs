@@ -128,8 +128,12 @@ test('SSR supports local HTTP and fails startup for missing TLS files', async (t
   assert.match(home.body, /href="\/flowers"/);
   const flowers = await request(port, false, { path: '/flowers' });
   assert.equal(flowers.status, 200);
-  assert.match(flowers.body, /An animated bouquet of colorful ASCII flowers in a vase/);
-  assert.equal((flowers.body.match(/class="flower flower-/g) ?? []).length, 5);
+  assert.match(flowers.body, /Colorful braille flowers and leafy branches flexing in a breeze, with a butterfly nearby/);
+  assert.match(flowers.body, /class="flower-art"/);
+  assert.match(flowers.body, /class="foliage-art"/);
+  assert.equal((flowers.body.match(/class="leaf-art(?: leaf-right)?"/g) ?? []).length, 2);
+  assert.match(flowers.body, /class="bloom-art"/);
+  assert.match(flowers.body, /⢀⣄⡀/);
   assert.match(flowers.body, /aria-label="Back home"/);
   assert.match(flowers.body, /href="\/"/);
   assert.doesNotMatch(flowers.body, /<canvas/);

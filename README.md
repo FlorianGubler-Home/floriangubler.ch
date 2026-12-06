@@ -6,20 +6,28 @@ This project uses [Angular CLI](https://github.com/angular/angular-cli) version 
 
 The landing page displays an animated Julia set for `z → z² + c` behind the title. The imaginary part of `c` and the zoom change in a slow loop; visitors who prefer reduced motion see a static fractal instead.
 
-The flower icon in the bottom-left corner opens `/flowers`, an animated ASCII bouquet. The bouquet remains still when reduced motion is preferred.
+The flower icon in the bottom-left corner opens `/flowers`, a colorful flower made from braille characters that flexes in a breeze alongside a butterfly. The artwork remains still when reduced motion is preferred.
 
 ## Development server
 
 Use Node.js 22.23.5 (see `.nvmrc`), or another version supported by Angular 22.
 Install dependencies with `npm ci`.
 
-To start a local development server, run:
+Open the `floriangubler.ch` directory in IntelliJ IDEA. In the built-in
+terminal, run:
 
 ```bash
-ng serve
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Alternatively, create an **npm** run configuration in **Run | Edit
+Configurations**, select this project's `package.json` and the `start` script,
+then run it. Make sure IntelliJ uses the Node.js version above.
+
+Once the server is running, open `http://localhost:4200/` (or
+`http://localhost:4200/flowers`). The application automatically reloads when
+you modify source files.
 
 ## Production SSR and HTTPS
 
