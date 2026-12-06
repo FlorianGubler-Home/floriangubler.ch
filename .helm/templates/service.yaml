@@ -6,11 +6,7 @@ spec:
   selector:
     app: {{ .Values.appName }}
   ports:
-    - name: 443-tcp
+    - name: http
       protocol: TCP
-      port: 443
-      targetPort: 443
-    - name: 8081-tcp
-      port: 8081
-      protocol: TCP
-      targetPort: 8081
+      port: 80
+      targetPort: 80
