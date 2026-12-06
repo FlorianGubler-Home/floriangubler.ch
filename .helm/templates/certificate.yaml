@@ -4,7 +4,7 @@ metadata:
   name: {{ .Values.appName }}-certificate
 spec:
   dnsNames:
-    - {{- if ne .Values.environment "prod" }}{{ .Values.environment }}.{{- end }}floriangubler.ch
+    - {{ if ne .Values.environment "prod" }}{{ .Values.environment }}.{{ end }}floriangubler.ch
     - floriangubler-ch-service.{{ .Values.namespace }}.svc.cluster.local
   commonName: "floriangubler.ch"
   secretName: {{ .Values.appName }}-certificate
