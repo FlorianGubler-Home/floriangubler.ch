@@ -1,4 +1,4 @@
 appName: floriangubler-ch
 image:
-  repo: ghcr.io/floriangubler-lithium/floriangubler.ch
+  repo: ghcr.io/floriangubler-home/floriangubler.ch
   pullPolicy: Always
