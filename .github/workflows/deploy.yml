@@ -13,7 +13,7 @@ jobs:
   deploy:
     runs-on: 
       group: ${{ inputs.environment }}
-      labels: self-hosted
+      labels: [self-hosted, linux, x64]
     name: Deployment with Helm
 
     permissions:
