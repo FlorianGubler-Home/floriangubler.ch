@@ -1,11 +1,19 @@
-FROM node:23-slim
+FROM node:22.23.5-slim AS build
 
 WORKDIR /usr/src/app
 
-COPY . /usr/src/app
+COPY package*.json ./
+RUN npm ci
 
-RUN npm install -g @angular/cli
+COPY . .
+RUN npm run build
 
-RUN npm install
+FROM node:22.23.5-slim
 
-CMD ["ng", "serve", "--host", "0.0.0.0", "--port", "80"]
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY --from=build /usr/src/app/dist ./dist
+
+CMD ["node", "dist/floriangubler.ch/server/server.mjs"]

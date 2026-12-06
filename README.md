@@ -1,12 +1,15 @@
 # floriangubler.ch
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.8.
+This project uses [Angular CLI](https://github.com/angular/angular-cli) version 22.
 
 ## Julia set explorer
 
 The app renders the Julia set for `z → z² + c`. Use the sliders to adjust the real and imaginary parts of `c` and zoom into the center of the complex plane. Reset restores the initial parameter and zoom.
 
 ## Development server
+
+Use Node.js 22.23.5 (see `.nvmrc`), or another version supported by Angular 22.
+Install dependencies with `npm ci`.
 
 To start a local development server, run:
 
@@ -15,6 +18,28 @@ ng serve
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+## Production SSR and HTTPS
+
+The container builds and runs the production SSR server. The Helm deployment
+mounts the cert-manager certificate Secret and serves HTTPS on port 443; its
+health probes use HTTPS on the same port. The chart currently uses a self-signed
+issuer, so clients must trust its certificate separately.
+
+Angular's SSR engine accepts `floriangubler.ch`, the chart's service DNS name,
+`localhost`, and `127.0.0.1`. Add any other deployment hostname to
+`security.allowedHosts` in `angular.json`; health probes send `floriangubler.ch`
+as their Host header.
+
+The server reads `tls.crt` and `tls.key` from `TLS_CERT_DIR`. It checks for
+renewed certificates every 60 seconds and applies a valid replacement to new
+connections without restarting. Reload failures are logged and the last valid
+certificate remains in use; an invalid or missing certificate at startup stops
+the server. Set `TLS_RELOAD_INTERVAL_MS` to change the reload interval.
+
+For local SSR, run `npm run build` followed by
+`npm run serve:ssr:floriangubler.ch`. Without `TLS_CERT_DIR`, the server uses
+HTTP on port 4000. Set `PORT` to choose another port.
 
 ## Code scaffolding
 
@@ -47,6 +72,9 @@ To execute unit tests with the [Karma](https://karma-runner.github.io) test runn
 ```bash
 ng test
 ```
+
+To build and test the SSR server's HTTP and HTTPS behavior, run `npm run test:ssr`.
+These integration tests require OpenSSL.
 
 ## Running end-to-end tests
 

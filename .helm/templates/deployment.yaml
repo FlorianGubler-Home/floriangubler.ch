@@ -20,53 +20,54 @@ spec:
             - containerPort: 443
               protocol: TCP
               name: app
-            - containerPort: 8081
-              protocol: TCP
-              name: management
           env:
-            - name: KEYSTORE_LOCATION
-              value: 'file:/var/run/secrets/java.io/keystores/keystore.p12'
-            - name: KEYSTORE_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: {{ .Values.appName }}-certificate-password
-                  key: password
+            - name: PORT
+              value: "443"
+            - name: TLS_CERT_DIR
+              value: /var/run/secrets/app-tls
           volumeMounts:
-            - mountPath: /var/run/secrets/java.io/keystores
-              name: volume-keystore
-            - mountPath: /deployments/config
-              name: volume-config
+            - mountPath: /var/run/secrets/app-tls
+              name: volume-tls
               readOnly: true
           startupProbe:
             httpGet:
               path: /
-              port: 80
+              port: app
+              scheme: HTTPS
+              httpHeaders:
+                - name: Host
+                  value: floriangubler.ch
             periodSeconds: 10
             failureThreshold: 30
           readinessProbe:
             httpGet:
               path: /
-              port: 80
+              port: app
+              scheme: HTTPS
+              httpHeaders:
+                - name: Host
+                  value: floriangubler.ch
             periodSeconds: 10
             failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /
-              port: 80
+              port: app
+              scheme: HTTPS
+              httpHeaders:
+                - name: Host
+                  value: floriangubler.ch
             periodSeconds: 10
             failureThreshold: 3
       volumes:
-        - name: volume-keystore
+        - name: volume-tls
           secret:
             defaultMode: 420
             secretName: {{ .Values.appName }}-certificate
             items:
-            - key: keystore.p12
-              path: keystore.p12
-        - name: volume-config
-          projected:
-            sources:
-              - configMap:
-                  name: {{ .Values.appName }}-config-app
+              - key: tls.crt
+                path: tls.crt
+              - key: tls.key
+                path: tls.key
       imagePullSecrets:
       - name: docker-auth

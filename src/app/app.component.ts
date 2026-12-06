@@ -9,6 +9,7 @@ import {
   OnDestroy,
   PLATFORM_ID,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { escapeIterations } from './julia';
 
@@ -21,6 +22,7 @@ const MAX_PIXELS = 500_000;
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements AfterViewInit, OnDestroy {
