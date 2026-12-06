@@ -33,4 +33,4 @@ jobs:
         
     - name: Deploy the Helm chart
       run: | 
-        helm upgrade ${{ github.event.repository.name }} .helm/ --install --values .helm/env/${{ github.event.inputs.environment }}.yaml --set image.tag=${{ steps.branch.outputs.revision }} --set dockerConfigJson.data="\{\"auths\":\{\"ghcr.io\":\{\"username\":\"${{ github.actor }}\"\,\"password\":\"${{ secrets.REGISTRY_TOKEN }}\"\}\}\}"
+        helm upgrade ${{ github.event.repository.name }} .helm/ --install --values .helm/env/${{ github.event.inputs.environment }}.yaml --set image.tag=${{ steps.branch.outputs.revision }} --namespace apps --wait --timeout 2m
