@@ -67,6 +67,9 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "allowedHosts": ["floriangubler.ch"]
+          },
           "configurations": {
             "production": {
               "buildTarget": "floriangubler.ch:build:production"
