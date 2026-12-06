@@ -2,6 +2,10 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.8.
 
+## Julia set explorer
+
+The app renders the Julia set for `z → z² + c`. Use the sliders to adjust the real and imaginary parts of `c` and zoom into the center of the complex plane. Reset restores the initial parameter and zoom.
+
 ## Development server
 
 To start a local development server, run:

@@ -5,7 +5,7 @@ metadata:
 spec:
   dnsNames:
     - "floriangubler.ch"
-    - "floriangubler-ch-service.production.sv.cluster.local"
+    - "floriangubler-ch-service.apps.svc.cluster.local"
   commonName: "floriangubler.ch"
   secretName: {{ .Values.appName }}-certificate
   privateKey:
