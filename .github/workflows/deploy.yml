@@ -13,6 +13,7 @@ jobs:
   deploy:
     runs-on: 
       group: ${{ inputs.environment }}
+      labels: [self-hosted]
     name: Deployment with Helm
 
     permissions:
@@ -24,18 +25,13 @@ jobs:
 
     - name: Install Helm
       uses: azure/setup-helm@v4
-      
-    - name: Configure Kubeconfig
-      uses: azure/k8s-set-context@v4
-      with:
-        method: kubeconfig
-        kubeconfig: ${{ secrets.KUBECONFIG }}
     
-    - name: Extract branch
-      shell: bash
-      run: echo "revision=$( echo ${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}} | sed 's/\//-/g')" >> $GITHUB_OUTPUT
-      id: branch
+    - name: Generate image tags
+      id: image-tags
+      uses: ./.github/actions/image-tags
         
     - name: Deploy the Helm chart
+      env:
+        IMAGE_TAG: ${{ steps.image-tags.outputs.commit }}
       run: | 
-        helm upgrade ${{ github.event.repository.name }} .helm/ --install --values .helm/env/${{ github.event.inputs.environment }}.yaml --set image.tag=${{ steps.branch.outputs.revision }} --set dockerConfigJson.data="\{\"auths\":\{\"ghcr.io\":\{\"username\":\"${{ github.actor }}\"\,\"password\":\"${{ secrets.REGISTRY_TOKEN }}\"\}\}\}"
+        helm upgrade ${{ github.event.repository.name }} .helm/ --install --values .helm/env/${{ github.event.inputs.environment }}.yaml --set-string "image.tag=$IMAGE_TAG" --namespace apps --take-ownership --wait --timeout 2m

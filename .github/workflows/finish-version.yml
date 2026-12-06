@@ -1,0 +1,66 @@
+name: Finish version
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finish-version-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Validate branch and select tag
+      id: version
+      shell: bash
+      run: |
+        if [[ ! "$GITHUB_REF" =~ ^refs/heads/(release|hotfix)/([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+          echo "::error::Select a release/x.x.x or hotfix/x.x.x branch."
+          exit 1
+        fi
+        echo "tag=${BASH_REMATCH[1]}-${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+        echo "branch=${GITHUB_REF#refs/heads/}" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+
+    - name: Merge into main and create tag
+      env:
+        TAG: ${{ steps.version.outputs.tag }}
+        BRANCH: ${{ steps.version.outputs.branch }}
+      shell: bash
+      run: |
+        git fetch --tags origin \
+          "+refs/heads/main:refs/remotes/origin/main" \
+          "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+        if [[ "$(git rev-parse "refs/remotes/origin/$BRANCH")" != "$GITHUB_SHA" ]]; then
+          echo "::error::The selected branch has moved since this workflow was started."
+          exit 1
+        fi
+        if git show-ref --verify --quiet "refs/tags/$TAG"; then
+          echo "::error::Tag $TAG already exists."
+          exit 1
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git switch --detach refs/remotes/origin/main
+        git merge --no-ff --no-edit "$GITHUB_SHA"
+        git push origin HEAD:refs/heads/main
+        git push origin "HEAD:refs/tags/$TAG"
+
+    - name: Create GitHub release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ steps.version.outputs.tag }}
+      run: gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes
+
+    - name: Delete finished branch
+      env:
+        BRANCH: ${{ steps.version.outputs.branch }}
+      run: git push origin --force-with-lease="refs/heads/$BRANCH:$GITHUB_SHA" ":refs/heads/$BRANCH"

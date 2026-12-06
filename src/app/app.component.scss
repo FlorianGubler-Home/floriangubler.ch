@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  background: #080b1a;
+  color: #fff;
+}
+
+.landing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+canvas, .shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+  background: #080b1a;
+  z-index: -2;
+}
+
+.shade {
+  background: rgba(8, 11, 26, 0.65);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.intro {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+
+.github-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  color: #fff;
+  font-size: 1.125rem;
+  text-underline-offset: 0.25em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+
+.github-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.render-error {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  margin: 0;
+  padding: 0.75rem;
+  text-align: center;
+  background: #292331;
+  border-radius: 0.5rem;
+}

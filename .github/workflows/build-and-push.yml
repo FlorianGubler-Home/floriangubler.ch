@@ -17,11 +17,29 @@ jobs:
     
     steps:
     - uses: actions/checkout@v4
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Test application
+      run: npm test -- --watch=false --browsers=ChromeHeadless
+
+    - name: Test SSR and HTTPS
+      run: npm run test:ssr
     
     - name: Extract branch
       shell: bash
       run: echo "revision=$( echo ${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}} | sed 's/\//-/g')" >> $GITHUB_OUTPUT
       id: branch
+
+    - name: Generate image tags
+      id: image-tags
+      uses: ./.github/actions/image-tags
 
     - name: Set repository lower case for image tag
       shell: bash
@@ -46,6 +64,10 @@ jobs:
         context: .
         push: true
         platforms: linux/amd64
-        tags: ${{ steps.meta.outputs.tags }},${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+        tags: |
+          ${{ steps.meta.outputs.tags }}
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.image-tags.outputs.branch }}
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.image-tags.outputs.commit }}
         labels: ${{ steps.meta.outputs.labels }}
         build-args: REVISION=${{ steps.branch.outputs.revision }}
