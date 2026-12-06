@@ -24,10 +24,16 @@ describe('AppComponent', () => {
   let resizeObserver: jasmine.SpyObj<ResizeObserver>;
   let resizeCallback: ResizeObserverCallback;
   let bounds: jasmine.Spy;
+  let preference: MediaQueryList;
+  let reducedMotion: boolean;
+  let hidden: boolean;
+  let putImageData: jasmine.Spy;
 
   beforeEach(async () => {
     callbacks = new Map();
     nextFrame = 0;
+    reducedMotion = false;
+    hidden = false;
     spyOn(window, 'requestAnimationFrame').and.callFake((callback) => {
       const id = ++nextFrame;
       callbacks.set(id, callback);
@@ -36,6 +42,10 @@ describe('AppComponent', () => {
     spyOn(window, 'cancelAnimationFrame').and.callFake((id) => {
       callbacks.delete(id);
     });
+    spyOnProperty(document, 'hidden', 'get').and.callFake(() => hidden);
+    preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    spyOnProperty(preference, 'matches', 'get').and.callFake(() => reducedMotion);
+    spyOn(window, 'matchMedia').and.returnValue(preference);
     resizeObserver = jasmine.createSpyObj<ResizeObserver>('ResizeObserver', [
       'observe', 'unobserve', 'disconnect',
     ]);
@@ -47,101 +57,133 @@ describe('AppComponent', () => {
     fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     resizeCallback = observerConstructor.calls.mostRecent().args[0];
+    const canvas = (fixture.nativeElement as HTMLElement).querySelector('canvas')!;
+    putImageData = spyOn(canvas.getContext('2d')!, 'putImageData').and.callThrough();
   });
 
-  function flushFrames(): void {
-    let remaining = 100;
-    while (callbacks.size && remaining-- > 0) {
-      const [id, callback] = callbacks.entries().next().value!;
-      callbacks.delete(id);
-      callback(0);
-    }
-    expect(callbacks.size).toBe(0);
+  function runFrame(timestamp: number): void {
+    const entry = callbacks.entries().next().value;
+    expect(entry).toBeDefined();
+    if (!entry) return;
+    const [id, callback] = entry;
+    callbacks.delete(id);
+    callback(timestamp);
   }
 
-  it('renders the Julia set and exposes the default controls', () => {
-    const element = fixture.nativeElement as HTMLElement;
-    const canvas = element.querySelector('canvas')!;
-    const putImageData = spyOn(canvas.getContext('2d')!, 'putImageData').and.callThrough();
-    flushFrames();
+  function renderImage(timestamp: number): ImageData {
+    const targetCount = putImageData.calls.count() + 1;
+    let remaining = 100;
+    while (putImageData.calls.count() < targetCount && callbacks.size && remaining-- > 0) {
+      runFrame(timestamp);
+    }
+    expect(putImageData.calls.count()).toBe(targetCount);
+    return putImageData.calls.mostRecent().args[0] as ImageData;
+  }
 
-    expect(element.querySelector('h1')?.textContent).toContain('Julia set');
-    expect(fixture.componentInstance.real).toBe(-0.8);
-    expect(fixture.componentInstance.imaginary).toBe(0.156);
-    expect(fixture.componentInstance.zoom).toBe(1);
-    expect(putImageData).toHaveBeenCalled();
-    expect(canvas.width).toBeGreaterThan(0);
-    expect(canvas.height).toBeGreaterThan(0);
+  function expectedPixels(width: number, height: number, imaginary: number, zoom: number): number[] {
+    const pixels = new Uint8ClampedArray(width * height * 4);
+    const unitsPerPixel = 3.2 / (Math.min(width, height) * zoom);
+    for (let row = 0; row < height; row++) {
+      for (let column = 0; column < width; column++) {
+        const x = (column + 0.5 - width / 2) * unitsPerPixel;
+        const y = (height / 2 - row - 0.5) * unitsPerPixel;
+        const iterations = escapeIterations(x, y, -0.8, imaginary, 100);
+        const offset = (row * width + column) * 4;
+        if (iterations === 100) {
+          pixels.set([8, 11, 26, 255], offset);
+        } else {
+          const t = iterations / 100;
+          pixels.set([
+            Math.min(255, 18 + 950 * Math.sqrt(t)),
+            Math.min(255, 18 + 500 * t),
+            Math.min(255, 45 + 800 * Math.sqrt(t)),
+            255,
+          ], offset);
+        }
+      }
+    }
+    return Array.from(pixels);
+  }
+
+  it('shows a centered landing heading and a decorative background without controls', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('h1')?.textContent).toBe('Florian Gubler');
+    expect(element.querySelector('canvas')?.getAttribute('aria-hidden')).toBe('true');
+    expect(element.querySelector('input')).toBeNull();
+    expect(renderImage(0).width).toBeGreaterThan(0);
+    expect(callbacks.size).toBe(1);
   });
 
-  it('updates from sliders and resets all settings', () => {
-    const element = fixture.nativeElement as HTMLElement;
-    const real = element.querySelector<HTMLInputElement>('#real')!;
-    const imaginary = element.querySelector<HTMLInputElement>('#imaginary')!;
-    const zoom = element.querySelector<HTMLInputElement>('#zoom')!;
-    real.value = '0.2';
-    real.dispatchEvent(new Event('input'));
-    imaginary.value = '-0.3';
-    imaginary.dispatchEvent(new Event('input'));
-    zoom.value = '2';
-    zoom.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
-    expect(fixture.componentInstance.real).toBe(0.2);
-    expect(fixture.componentInstance.imaginary).toBe(-0.3);
-    expect(fixture.componentInstance.zoom).toBe(2);
-    expect(element.querySelector('output[for="zoom"]')?.textContent).toContain('2.0');
-    expect(callbacks.size).toBe(1);
+  it('animates the imaginary part and zoom and returns to the start of the loop', () => {
+    const start = renderImage(0);
+    const initialPixels = Array.from(start.data);
+    expect(initialPixels).toEqual(expectedPixels(start.width, start.height, 0.156, 1));
 
-    element.querySelector<HTMLButtonElement>('.reset')!.click();
-    fixture.detectChanges();
-    expect(real.valueAsNumber).toBe(-0.8);
-    expect(imaginary.valueAsNumber).toBe(0.156);
-    expect(zoom.valueAsNumber).toBe(1);
-    flushFrames();
+    const quarter = renderImage(6_000);
+    expect(Array.from(quarter.data)).toEqual(expectedPixels(quarter.width, quarter.height, 0.191, 1.3));
+    expect(Array.from(quarter.data)).not.toEqual(initialPixels);
+
+    const half = renderImage(12_000);
+    expect(Array.from(half.data)).toEqual(expectedPixels(half.width, half.height, 0.156, 1.6));
+    expect(Array.from(renderImage(24_000).data)).toEqual(initialPixels);
   });
 
-  it('cancels pending work on destruction', () => {
-    expect(callbacks.size).toBe(1);
-    fixture.destroy();
+  it('stops animating for reduced motion and resumes when the preference changes', () => {
+    reducedMotion = true;
+    preference.dispatchEvent(new Event('change'));
+    const still = Array.from(renderImage(0).data);
     expect(callbacks.size).toBe(0);
-    expect(resizeObserver.disconnect).toHaveBeenCalled();
+
+    resizeCallback([], resizeObserver);
+    expect(Array.from(renderImage(10_000).data)).toEqual(still);
+    expect(callbacks.size).toBe(0);
+
+    reducedMotion = false;
+    preference.dispatchEvent(new Event('change'));
+    expect(Array.from(renderImage(20_000).data)).toEqual(still);
+    expect(Array.from(renderImage(26_000).data)).not.toEqual(still);
+    expect(callbacks.size).toBe(1);
   });
 
-  it('updates the displayed pixels when the parameter changes', () => {
-    const canvas = (fixture.nativeElement as HTMLElement).querySelector('canvas')!;
-    const putImageData = spyOn(canvas.getContext('2d')!, 'putImageData').and.callThrough();
-    flushFrames();
-    const original = putImageData.calls.mostRecent().args[0].data.slice();
-    fixture.componentInstance.setReal(0);
-    fixture.componentInstance.setImaginary(0);
-    flushFrames();
-    const updated = putImageData.calls.mostRecent().args[0].data;
-    expect(Array.from(updated)).not.toEqual(Array.from(original));
+  it('pauses while hidden and resumes without advancing through hidden time', () => {
+    renderImage(0);
+    const beforeHide = Array.from(renderImage(6_000).data);
+    hidden = true;
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(callbacks.size).toBe(0);
+
+    hidden = false;
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(Array.from(renderImage(60_000).data)).toEqual(beforeHide);
+    expect(Array.from(renderImage(66_000).data)).not.toEqual(beforeHide);
   });
 
-  it('resizes the canvas and caps its resolution', () => {
+  it('resizes the canvas, caps its resolution, and cancels pending work on destruction', () => {
     bounds.and.returnValue({ width: 4000, height: 2000 } as DOMRect);
     resizeCallback([], resizeObserver);
     expect(callbacks.size).toBe(1);
-    const [id, callback] = callbacks.entries().next().value!;
-    callbacks.delete(id);
-    callback(0);
+    runFrame(0);
     const canvas = (fixture.nativeElement as HTMLElement).querySelector('canvas')!;
     expect(canvas.width * canvas.height).toBeLessThanOrEqual(500_000);
     expect(canvas.width / canvas.height).toBeCloseTo(2, 1);
     fixture.destroy();
     expect(callbacks.size).toBe(0);
+    expect(resizeObserver.disconnect).toHaveBeenCalled();
+    preference.dispatchEvent(new Event('change'));
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(callbacks.size).toBe(0);
   });
 });
 
 describe('AppComponent without canvas support', () => {
-  it('shows an explicit error', async () => {
+  it('shows an explicit error and preserves the heading', async () => {
     spyOn(HTMLCanvasElement.prototype, 'getContext').and.returnValue(null);
     await TestBed.configureTestingModule({ imports: [AppComponent] }).compileComponents();
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')?.textContent)
-      .toContain('canvas is unavailable');
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('[role="alert"]')?.textContent).toContain('canvas is unavailable');
+    expect(element.querySelector('h1')?.textContent).toBe('Florian Gubler');
     fixture.destroy();
   });
 });

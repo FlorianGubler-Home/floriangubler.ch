@@ -1,53 +1,8 @@
-<main class="explorer">
-  <header class="intro">
-    <p class="eyebrow">A mathematical exploration</p>
-    <h1>Julia set</h1>
-    <p>Discover the patterns hidden in a simple equation: <span class="equation">z &rarr; z² + c</span>.</p>
-  </header>
-
-  <div class="workspace">
-    <section class="visualization" aria-label="Julia set visualization">
-      <canvas #fractal aria-label="Julia set for the selected complex parameter and zoom">
-        Your browser does not support canvas.
-      </canvas>
-      @if (renderError) {
-        <p class="render-error" role="alert">The fractal cannot be displayed because canvas is unavailable.</p>
-      }
-      <div class="canvas-caption" aria-hidden="true">THE COMPLEX PLANE <span>z &rarr; z² + c</span></div>
-    </section>
-
-    <aside class="controls" aria-label="Fractal controls">
-      <div class="controls-heading">
-        <div>
-          <p class="eyebrow">Make it yours</p>
-          <h2>Explore</h2>
-        </div>
-        <button type="button" class="reset" (click)="reset()">Reset</button>
-      </div>
-      <p class="description">Adjust the complex constant to reveal a different world.</p>
-
-      <div class="control">
-        <label for="real">Real part <output for="real">{{ real.toFixed(3) }}</output></label>
-        <input #realInput id="real" type="range" min="-1" max="1" step="0.001"
-          [value]="real" (input)="setReal(realInput.valueAsNumber)">
-        <div class="range-labels"><span>−1</span><span>1</span></div>
-      </div>
-      <div class="control">
-        <label for="imaginary">Imaginary part <output for="imaginary">{{ imaginary.toFixed(3) }}i</output></label>
-        <input #imaginaryInput id="imaginary" type="range" min="-1" max="1" step="0.001"
-          [value]="imaginary" (input)="setImaginary(imaginaryInput.valueAsNumber)">
-        <div class="range-labels"><span>−1i</span><span>1i</span></div>
-      </div>
-      <div class="control">
-        <label for="zoom">Zoom <output for="zoom">{{ zoom.toFixed(1) }}×</output></label>
-        <input #zoomInput id="zoom" type="range" min="0.5" max="8" step="0.1"
-          [value]="zoom" (input)="setZoom(zoomInput.valueAsNumber)">
-        <div class="range-labels"><span>0.5×</span><span>8×</span></div>
-      </div>
-      <div class="note">
-        <span class="note-label">THE IDEA</span>
-        <p>Each point is iterated through the equation. Its color shows how quickly it escapes.</p>
-      </div>
-    </aside>
-  </div>
+<main class="landing">
+  <canvas #fractal aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <h1>Florian Gubler</h1>
+  @if (renderError) {
+    <p class="render-error" role="alert">The background cannot be displayed because canvas is unavailable.</p>
+  }
 </main>

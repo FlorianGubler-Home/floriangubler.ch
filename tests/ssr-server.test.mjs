@@ -124,7 +124,13 @@ test('SSR supports local HTTP and fails startup for missing TLS files', async (t
   t.after(() => stopServer(server.child));
   const home = await waitForServer(port, false, server);
   assert.equal(home.status, 200);
-  assert.match(home.body, /Julia set/);
+  assert.match(home.body, /<h1[^>]*>Florian Gubler<\/h1>/);
+  assert.match(home.body, /<title>Florian Gubler<\/title>/);
+  assert.match(home.body, /<meta property="og:title" content="Florian Gubler"/);
+  assert.match(home.body, /<link rel="icon" type="image\/svg\+xml" href="favicon\.svg"/);
+  const favicon = await request(port, false, { path: '/favicon.svg' });
+  assert.equal(favicon.status, 200);
+  assert.match(favicon.body, />FG<\/text>/);
   const scriptPath = home.body.match(/<script[^>]+src="([^"]+\.js)"/)?.[1];
   assert.ok(scriptPath, 'The rendered page must reference a JavaScript bundle');
   const script = await request(port, false, { path: `/${scriptPath.replace(/^\//, '')}` });
