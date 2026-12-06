@@ -36,7 +36,12 @@
             ],
             "scripts": [],
             "security": {
-              "allowedHosts": ["floriangubler.ch", "floriangubler-ch-service.apps.svc.cluster.local", "localhost", "127.0.0.1"]
+              "allowedHosts": [
+                "floriangubler.ch",
+                "floriangubler-ch-service.apps.svc.cluster.local",
+                "dev.floriangubler.ch",
+                "localhost",
+                "127.0.0.1"]
             },
             "server": "src/main.server.ts",
             "outputMode": "server",
