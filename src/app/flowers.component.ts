@@ -11,15 +11,15 @@ import { animateBraille } from './braille-motion';
 export class FlowersComponent implements AfterViewInit, OnDestroy {
   @ViewChild('flowerArt') private flowerArt?: ElementRef<HTMLPreElement>;
   @ViewChild('foliageArt') private foliageArt?: ElementRef<HTMLPreElement>;
-  @ViewChildren('leafArt') private leafArt?: QueryList<ElementRef<HTMLPreElement>>;
-  readonly leafCopies = [0, 1];
+  @ViewChildren('extraArt') private extraArt?: QueryList<ElementRef<HTMLPreElement>>;
+  readonly bloomCopies = [0, 1];
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly zone = inject(NgZone);
   private preference?: MediaQueryList;
   private frame?: number;
   private source = '';
   private foliageSource = '';
-  private leafSources: string[] = [];
+  private extraSources: string[] = [];
   private elapsed = 0;
   private lastTimestamp?: number;
   private lastRender = 0;
@@ -29,7 +29,7 @@ export class FlowersComponent implements AfterViewInit, OnDestroy {
     if (this.preference?.matches && this.flowerArt) {
       this.flowerArt.nativeElement.textContent = this.source;
       if (this.foliageArt) this.foliageArt.nativeElement.textContent = this.foliageSource;
-      this.leafArt?.forEach((leaf, index) => leaf.nativeElement.textContent = this.leafSources[index]);
+      this.extraArt?.forEach((art, index) => art.nativeElement.textContent = this.extraSources[index]);
     } else {
       this.schedule();
     }
@@ -39,7 +39,7 @@ export class FlowersComponent implements AfterViewInit, OnDestroy {
     if (!this.isBrowser || !this.flowerArt) return;
     this.source = this.flowerArt.nativeElement.textContent ?? '';
     this.foliageSource = this.foliageArt?.nativeElement.textContent ?? '';
-    this.leafSources = this.leafArt?.map((leaf) => leaf.nativeElement.textContent ?? '') ?? [];
+    this.extraSources = this.extraArt?.map((art) => art.nativeElement.textContent ?? '') ?? [];
     this.zone.runOutsideAngular(() => {
       if (typeof window.matchMedia === 'function') {
         this.preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,9 +73,9 @@ export class FlowersComponent implements AfterViewInit, OnDestroy {
         if (this.foliageArt) {
           this.foliageArt.nativeElement.textContent = animateBraille(this.foliageSource, this.elapsed / 2900 + 1);
         }
-        this.leafArt?.forEach((leaf, index) => {
-          leaf.nativeElement.textContent = animateBraille(
-            this.leafSources[index], this.elapsed / 3100 + index * 1.5, index === 1 ? 'top' : 'bottom',
+        this.extraArt?.forEach((art, index) => {
+          art.nativeElement.textContent = animateBraille(
+            this.extraSources[index], this.elapsed / 3100 + index * 1.5,
           );
         });
         this.lastRender = timestamp;

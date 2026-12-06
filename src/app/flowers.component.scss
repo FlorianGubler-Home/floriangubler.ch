@@ -67,7 +67,7 @@
   animation: glow 7s ease-in-out infinite alternate;
 }
 
-.flower-art, .foliage-art, .leaf-art, .bloom-art {
+.flower-art, .foliage-art, .wildflower-art, .bloom-art {
   margin: 0;
   font-family: "Apple Braille", "Segoe UI Symbol", "Noto Sans Symbols 2", monospace;
   font-weight: normal;
@@ -76,23 +76,13 @@
   white-space: pre;
 }
 
-.leaf-art {
+.wildflower-art {
   position: absolute;
-  left: 3%;
-  top: 22%;
-  font-size: 0.9cqw;
-  color: #82a892;
-  opacity: 0.9;
-}
-
-.leaf-right {
-  left: auto;
-  right: 3%;
-  top: auto;
-  bottom: 22%;
-  font-size: 0.9cqw;
-  color: #8caaa3;
-  transform: rotate(180deg);
+  z-index: 1;
+  left: 4%;
+  top: 24%;
+  font-size: 1.15cqw;
+  color: #d3a6a6;
 }
 
 .bloom-art {
@@ -105,6 +95,12 @@
   opacity: 0.9;
 }
 
+.bloom-second {
+  top: 26%;
+  right: 25%;
+  color: #94b5df;
+  font-size: 0.95cqw;
+}
 .pollen {
   position: absolute;
   color: #b7c8b3;
