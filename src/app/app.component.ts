@@ -20,7 +20,7 @@ const MAX_ITERATIONS = 100;
 const MAX_PIXELS = 500_000;
 
 @Component({
-  selector: 'app-root',
+  selector: 'app-landing',
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',

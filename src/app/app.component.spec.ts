@@ -111,6 +111,8 @@ describe('AppComponent', () => {
     const githubLink = element.querySelector('a');
     expect(githubLink?.textContent?.trim()).toBe('GitHub');
     expect(githubLink?.getAttribute('href')).toBe('https://github.com/FlorianGubler/');
+    expect(element.querySelector('.flowers-link')?.getAttribute('href')).toBe('/flowers');
+    expect(element.querySelector('.flowers-link')?.getAttribute('aria-label')).toBe('Visit the flower garden');
     expect(element.querySelector('canvas')?.getAttribute('aria-hidden')).toBe('true');
     expect(element.querySelector('input')).toBeNull();
     expect(renderImage(0).width).toBeGreaterThan(0);

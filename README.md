@@ -6,6 +6,8 @@ This project uses [Angular CLI](https://github.com/angular/angular-cli) version 
 
 The landing page displays an animated Julia set for `z → z² + c` behind the title. The imaginary part of `c` and the zoom change in a slow loop; visitors who prefer reduced motion see a static fractal instead.
 
+The flower icon in the bottom-left corner opens `/flowers`, a small garden of colorful ASCII art.
+
 ## Development server
 
 Use Node.js 22.23.5 (see `.nvmrc`), or another version supported by Angular 22.
