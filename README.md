@@ -26,6 +26,11 @@ mounts the cert-manager certificate Secret and serves HTTPS on port 443; its
 health probes use HTTPS on the same port. The chart currently uses a self-signed
 issuer, so clients must trust its certificate separately.
 
+For a `release/xxx` branch, the build publishes `xxx` and `xxx-<full commit
+SHA>` image tags in addition to the existing tags. The deployment workflow uses
+the commit-specific tag for the selected branch, so that commit must have been
+built and pushed before deployment.
+
 Angular's SSR engine accepts `floriangubler.ch`, the chart's service DNS name,
 `localhost`, and `127.0.0.1`. Add any other deployment hostname to
 `security.allowedHosts` in `angular.json`; health probes send `floriangubler.ch`

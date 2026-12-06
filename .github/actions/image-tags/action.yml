@@ -1,0 +1,23 @@
+name: Generate image tags
+description: Generate matching branch and commit image tags for builds and deployments
+outputs:
+  branch:
+    description: Branch image tag
+    value: ${{ steps.tags.outputs.branch }}
+  commit:
+    description: Commit-specific image tag
+    value: ${{ steps.tags.outputs.commit }}
+runs:
+  using: composite
+  steps:
+    - id: tags
+      shell: bash
+      run: |
+        branch="${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}"
+        branch="${branch#release/}"
+        branch="$(printf '%s' "$branch" | sed -E 's/[^a-zA-Z0-9_.-]/-/g; s/^[.-]+//')"
+        if [[ -z "$branch" || $((${#branch} + 1 + ${#GITHUB_SHA})) -gt 128 ]]; then
+          echo "::error::Branch name cannot produce a valid commit-specific image tag"
+          exit 1
+        fi
+        printf 'branch=%s\ncommit=%s-%s\n' "$branch" "$branch" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
