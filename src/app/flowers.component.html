@@ -1,71 +1,103 @@
 <main class="garden">
-  <div class="garden-inner">
-    <a class="back-link" href="/">&#8592; Back home</a>
+  <a class="back-link" href="/" aria-label="Back home">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
+    </svg>
+  </a>
 
-    <header>
-      <p class="eyebrow">A little corner of the internet</p>
-      <h1>Flower garden<span>.</span></h1>
-      <p class="intro">A small collection of flowers, grown one character at a time.</p>
-    </header>
+  <div class="bouquet" role="img" aria-label="An animated bouquet of colorful ASCII flowers in a vase">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="sparkle sparkle-one" aria-hidden="true">+</div>
+    <div class="sparkle sparkle-two" aria-hidden="true">.</div>
+    <div class="sparkle sparkle-three" aria-hidden="true">*</div>
+    <div class="sparkle sparkle-four" aria-hidden="true">.</div>
+    <div class="sparkle sparkle-five" aria-hidden="true">+</div>
 
-    <div class="flower-grid">
-      <figure class="flower-card">
-        <div class="art rose-art" role="img" aria-label="ASCII art of a pink flower">
-          <pre aria-hidden="true"><span class="petals">          .-.
-       .-(   )-.
-      (__  <span class="center">*</span>  __)
-         /   \
-         `-'-'</span>
-<span class="stem">           |
-        \  |  /
-         \ | /
-          \|/
-           |
-         \ | /
-          \|/
-           |</span></pre>
-        </div>
-        <figcaption><span>01 / BLOOM</span><strong>In full bloom</strong></figcaption>
-      </figure>
+    <div class="flower flower-left" aria-hidden="true"><pre><span class="pink">       .-.
+    .-(   )-.
+   (__  <span class="heart">*</span>  __)
+      /   \
+      `-'-'</span>
+<span class="green">        |
+    \   |   /
+     \  |  /
+      \ | /
+       \|/
+        |
+        |
+        |
+        |</span></pre></div>
 
-      <figure class="flower-card">
-        <div class="art sun-art" role="img" aria-label="ASCII art of a yellow sunflower">
-          <pre aria-hidden="true"><span class="petals">       \  |  /
-        .-*-.
-     --( <span class="center">@</span> )--
-        `-*-'
-       /  |  \</span>
-<span class="stem">          |
-      .-  |  -.
-       `-.|.-'
-          |
-       \  |  /
-        \ | /
-         \|/
-          |</span></pre>
-        </div>
-        <figcaption><span>02 / SUNSHINE</span><strong>Chasing the sun</strong></figcaption>
-      </figure>
+    <div class="flower flower-right" aria-hidden="true"><pre><span class="peach">       \ | /
+      .-***-.
+    --( <span class="heart">&#64;</span> )--
+      `-***-'
+       / | \</span>
+<span class="green">         |
+     \   |   /
+      \  |  /
+       \ | /
+        \|/
+         |
+         |
+         |
+         |</span></pre></div>
 
-      <figure class="flower-card">
-        <div class="art violet-art" role="img" aria-label="ASCII art of a purple flower">
-          <pre aria-hidden="true"><span class="petals">       _  _  _
-      (_)( )(_)
-       \  <span class="center">o</span>  /
-      (_)/ \(_)
-         (_)</span>
-<span class="stem">          |
-          |  _
-      _   | / )
-     ( \  |/ /
-      \ \ | /
-       \ \|/
-        \ |
-          |</span></pre>
-        </div>
-        <figcaption><span>03 / WILDFLOWER</span><strong>Growing wild</strong></figcaption>
-      </figure>
-    </div>
-    <p class="closing">Made with a little sunshine &amp; a lot of characters.</p>
+    <div class="flower flower-mid-left" aria-hidden="true"><pre><span class="lavender">      _  _  _
+     (_)( )(_)
+      \  <span class="heart">o</span>  /
+     (_)/ \(_)
+        (_)</span>
+<span class="green">         |
+      _  |  _
+     ( \ | / )
+      \ \|/ /
+       \ | /
+         |
+         |
+         |
+         |</span></pre></div>
+
+    <div class="flower flower-mid-right" aria-hidden="true"><pre><span class="cream">       .-.
+    .-(   )-.
+   (   <span class="heart">&#64;</span>   )
+    `-(   )-'
+       `-'</span>
+<span class="green">        |
+        |  _
+    _   | / )
+   ( \  |/ /
+    \ \ | /
+     \ \|/
+        |
+        |
+        |</span></pre></div>
+
+    <div class="flower flower-center" aria-hidden="true"><pre><span class="coral">      .-.-.
+    .'     '.
+   (  <span class="heart">&#64;&#64;</span>   )
+    '.     .'
+      `-'-'</span>
+<span class="green">        |
+    _   |   _
+   ( \  |  / )
+    \ \ | / /
+     \ \|/ /
+      \ | /
+        |
+        |
+        |</span></pre></div>
+
+    <pre class="vase" aria-hidden="true"><span class="vase-rim">      .-----------.
+      '-----------'</span>
+<span class="vase-body">       \         /
+        \       /
+        |       |
+        |  <span class="vase-shine">.</span>    |
+        | <span class="vase-shine">.</span>     |
+        |       |
+        \       /
+         '-----'</span></pre>
+    <div class="ground" aria-hidden="true"></div>
   </div>
 </main>
