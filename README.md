@@ -31,6 +31,12 @@ SHA>` image tags in addition to the existing tags. The deployment workflow uses
 the commit-specific tag for the selected branch, so that commit must have been
 built and pushed before deployment.
 
+To finish a version, run the **Finish version** workflow on a branch named
+`release/x.x.x` or `hotfix/x.x.x`. It creates a tag such as `release-1.2.3`
+or `hotfix-1.2.3` at the selected commit and publishes a GitHub release with
+generated notes. Existing tags are not overwritten. If release creation fails
+after the tag is pushed, create the release for that existing tag manually.
+
 Angular's SSR engine accepts `floriangubler.ch`, the chart's service DNS name,
 `localhost`, and `127.0.0.1`. Add any other deployment hostname to
 `security.allowedHosts` in `angular.json`; health probes send `floriangubler.ch`
