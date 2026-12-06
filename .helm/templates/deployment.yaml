@@ -37,35 +37,24 @@ spec:
             - mountPath: /deployments/config
               name: volume-config
               readOnly: true
-          livenessProbe:
-            failureThreshold: 3
-            httpGet:
-              path: /actuator/health/liveness
-              port: 8081
-              scheme: HTTP
-            initialDelaySeconds: 5
-            periodSeconds: 10
-            successThreshold: 1
-            timeoutSeconds: 3
-          readinessProbe:
-            failureThreshold: 3
-            httpGet:
-              path: /actuator/health/readiness
-              port: 8081
-              scheme: HTTP
-            initialDelaySeconds: 10
-            periodSeconds: 10
-            successThreshold: 1
-            timeoutSeconds: 3
           startupProbe:
-            failureThreshold: 30
             httpGet:
-              path: /actuator/startup
-              port: 8081
-              scheme: HTTP
+              path: /
+              port: 80
             periodSeconds: 10
-            successThreshold: 1
-            timeoutSeconds: 3
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 10
+            failureThreshold: 3
       volumes:
         - name: volume-keystore
           secret:
