@@ -11,7 +11,9 @@ on:
         - prod
 jobs:
   deploy:
-    runs-on: self-hosted
+    runs-on: 
+      group: ${{ inputs.environment }}
+      labels: self-hosted
     name: Deployment with Helm
 
     permissions:
